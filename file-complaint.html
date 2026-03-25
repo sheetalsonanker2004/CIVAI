@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Complaint - CIVAI</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+
+#chat-section{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(45deg,#ff7a41,#f95bf6,#745bff);
+}
+
+.chat-window{
+width:600px;
+height:400px;
+background:white;
+border-radius:10px;
+padding:20px;
+overflow-y:auto;
+}
+
+.bot{
+background:#f1f1f1;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+width:70%;
+}
+
+.user{
+background:#745bff;
+color:white;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+width:70%;
+margin-left:auto;
+text-align:right;
+}
+
+.input-row{
+width:600px;
+display:flex;
+margin-top:10px;
+}
+
+.input-row input{
+flex:1;
+padding:10px;
+border-radius:5px 0 0 5px;
+border:none;
+}
+
+.input-row button{
+padding:10px 20px;
+border:none;
+background:#333;
+color:white;
+border-radius:0 5px 5px 0;
+cursor:pointer;
+}
+
+.typing{
+font-style:italic;
+color:#666;
+display:none;
+}
+
+.submit-section{
+margin-top:15px;
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="main-header">
+<div class="header-wrapper">
+<div class="main-logo">CIVAI</div>
+
+<nav>
+<ul class="main-menu">
+<li><a href="index.html">HOME</a></li>
+<li><a href="track-status.html">TRACK STATUS</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+
+<section id="chat-section">
+
+<div class="chat-window" id="chat"></div>
+
+<div class="typing" id="typing">Bot is typing...</div>
+
+<div class="input-row">
+<input type="text" id="message" placeholder="Type your complaint...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<div class="submit-section" id="submitSection">
+<button onclick="submitComplaint()">Submit Complaint</button>
+</div>
+
+</section>
+
+
+<script>
+
+let messages=[];
+let collected={
+description:"",
+district:"",
+pincode:"",
+duration:""
+};
+
+let step=0;
+
+function addBot(text){
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML+=`<div class="bot">${text}</div>`;
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+function addUser(text){
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML+=`<div class="user">${text}</div>`;
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+window.onload=function(){
+
+addBot("Hello! I will help you file a grievance.");
+addBot("What is your problem?");
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("message");
+let text=input.value.trim();
+
+if(!text)return;
+
+addUser(text);
+
+messages.push({role:"user",content:text});
+
+input.value="";
+
+document.getElementById("typing").style.display="block";
+
+setTimeout(()=>{
+
+document.getElementById("typing").style.display="none";
+
+if(step===0){
+
+collected.description=text;
+addBot("Which district and pincode?");
+step++;
+
+}
+
+else if(step===1){
+
+let parts=text.split(" ");
+
+collected.district=parts[0];
+collected.pincode=parts[1];
+
+addBot("How long has this been happening?");
+step++;
+
+}
+
+else if(step===2){
+
+collected.duration=text;
+
+addBot("Thank you. Click submit to register your complaint.");
+
+document.getElementById("submitSection").style.display="block";
+
+}
+
+},800);
+
+}
+
+
+async function submitComplaint(){
+
+let response=await fetch("/chat/submit",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(collected)
+});
+
+let data=await response.json();
+
+sessionStorage.setItem("registration_no",data.registration_no);
+sessionStorage.setItem("description",collected.description);
+sessionStorage.setItem("district",collected.district);
+sessionStorage.setItem("pincode",collected.pincode);
+sessionStorage.setItem("duration",collected.duration);
+
+window.location.href="result.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* Page Layout */
+
+#chat-section{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(45deg,#ff7a41,#f95bf6,#745bff);
+font-family:Arial, sans-serif;
+}
+
+
+/* Chat Window */
+
+.chat-window{
+width:600px;
+height:400px;
+background:white;
+border-radius:10px;
+padding:20px;
+overflow-y:auto;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+
+/* Bot Message */
+
+.bot{
+background:#f1f1f1;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+width:70%;
+}
+
+
+/* User Message */
+
+.user{
+background:#745bff;
+color:white;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+width:70%;
+margin-left:auto;
+text-align:right;
+}
+
+
+/* Input Area */
+
+.input-row{
+width:600px;
+display:flex;
+margin-top:10px;
+}
+
+
+.input-row input{
+flex:1;
+padding:10px;
+border-radius:5px 0 0 5px;
+border:none;
+outline:none;
+font-size:14px;
+}
+
+
+.input-row button{
+padding:10px 20px;
+border:none;
+background:#333;
+color:white;
+border-radius:0 5px 5px 0;
+cursor:pointer;
+transition:0.3s;
+}
+
+.input-row button:hover{
+background:#555;
+}
+
+
+/* Typing Indicator */
+
+.typing{
+font-style:italic;
+color:#666;
+display:none;
+margin-top:5px;
+}
+
+
+/* Submit Button */
+
+.submit-section{
+margin-top:15px;
+display:none;
+}
+
+.submit-section button{
+padding:12px 20px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.submit-section button:hover{
+background:#1f7f35;
+}

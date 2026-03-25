@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Assistance - CIVAI</title>
+
+<link rel="stylesheet" href="ai-assistance.css">
+
+</head>
+
+<body>
+
+<header class="main-header">
+<div class="header-wrapper">
+
+<div class="main-logo">CIVAI</div>
+
+<nav>
+<ul class="main-menu">
+<li><a href="index.html">HOME</a></li>
+<li><a href="filecomplaint.html">FILE COMPLAINT</a></li>
+<li><a href="track-status.html">TRACK STATUS</a></li>
+</ul>
+</nav>
+
+</div>
+</header>
+
+
+<section id="ai-chat">
+
+<h2>AI Assistance</h2>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="chat-input">
+
+<input type="text" id="userInput" placeholder="Ask anything about complaints...">
+
+<button onclick="askAI()">Send</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+function addUser(text){
+
+let chat=document.getElementById("chatBox");
+
+chat.innerHTML+=`<div class="user">${text}</div>`;
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+function addBot(text){
+
+let chat=document.getElementById("chatBox");
+
+chat.innerHTML+=`<div class="bot">${text}</div>`;
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+async function askAI(){
+
+let input=document.getElementById("userInput");
+
+let question=input.value.trim();
+
+if(!question) return;
+
+addUser(question);
+
+input.value="";
+
+let response=await fetch("/ai/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({message:question})
+
+});
+
+let data=await response.json();
+
+addBot(data.reply);
+
+}
+
+</script>
+
+</body>
+
+</html>

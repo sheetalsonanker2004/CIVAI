@@ -1,0 +1,117 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* Header */
+
+.main-header{
+background:#222;
+padding:15px 40px;
+color:white;
+}
+
+.header-wrapper{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.main-logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.main-menu{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.main-menu li a{
+color:white;
+text-decoration:none;
+}
+
+.main-menu li a:hover{
+color:#ff7a41;
+}
+
+
+/* AI Chat Section */
+
+#ai-chat{
+height:90vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(45deg,#745bff,#ff7a41);
+}
+
+
+/* Chat Box */
+
+.chat-box{
+width:600px;
+height:350px;
+background:white;
+border-radius:10px;
+padding:20px;
+overflow-y:auto;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+margin-bottom:10px;
+}
+
+
+/* Messages */
+
+.user{
+background:#745bff;
+color:white;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+width:70%;
+margin-left:auto;
+text-align:right;
+}
+
+.bot{
+background:#f1f1f1;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+width:70%;
+}
+
+
+/* Input Area */
+
+.chat-input{
+width:600px;
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:5px 0 0 5px;
+outline:none;
+}
+
+.chat-input button{
+padding:12px 20px;
+border:none;
+background:#333;
+color:white;
+border-radius:0 5px 5px 0;
+cursor:pointer;
+}
+
+.chat-input button:hover{
+background:#555;
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Track Complaint - CIVAI</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+
+#track-section{
+height:100vh;
+background:linear-gradient(45deg,#ff7a41,#f95bf6,#745bff);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.search-box{
+margin-bottom:20px;
+}
+
+.search-box input{
+padding:10px;
+width:250px;
+border:none;
+border-radius:5px;
+}
+
+.search-box button{
+padding:10px 20px;
+border:none;
+background:#333;
+color:white;
+border-radius:5px;
+}
+
+.status-card{
+background:white;
+padding:20px;
+width:500px;
+border-radius:10px;
+display:none;
+}
+
+.priority{
+padding:4px 8px;
+border-radius:5px;
+color:white;
+}
+
+.low{background:green}
+.medium{background:orange}
+.high{background:red}
+.critical{background:black}
+
+.timeline{
+margin-top:20px;
+}
+
+.timeline div{
+margin:6px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="main-header">
+<div class="header-wrapper">
+<div class="main-logo">CIVAI</div>
+</div>
+</header>
+
+<section id="track-section">
+
+<div class="search-box">
+
+<input id="regno" placeholder="Enter Registration Number">
+
+<button onclick="track()">Track</button>
+
+</div>
+
+
+<div class="status-card" id="statusCard">
+
+<h3 id="reg"></h3>
+
+<p id="desc"></p>
+
+<p><strong>Category:</strong> <span id="category"></span></p>
+
+<p><strong>Department:</strong> <span id="dept"></span></p>
+
+<p><strong>Priority:</strong> <span id="priority"></span></p>
+
+<p><strong>Status:</strong> <span id="status"></span></p>
+
+<p><strong>Date Submitted:</strong> <span id="date"></span></p>
+
+<p><strong>Expected Resolution:</strong> <span id="days"></span> days</p>
+
+<div class="timeline">
+
+<div>Complaint Filed ✅</div>
+<div>Under Review ✅</div>
+<div>Assigned to Department ⏳</div>s
+<div>Resolution in Progress ⏳</div>
+<div>Resolved ⏳</div>
+
+</div>
+
+<button id="feedbackBtn" style="display:none" onclick="goFeedback()">Rate your experience</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+async function track(){
+
+let reg=document.getElementById("regno").value;
+
+let route=await fetch("/route",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({registration_no:reg})
+});
+
+let routeData=await route.json();
+
+let predict=await fetch("/predict",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+category_code:routeData.category_code,
+org_code:routeData.org_code
+})
+});
+
+let predictData=await predict.json();
+
+
+document.getElementById("statusCard").style.display="block";
+
+document.getElementById("reg").innerText=reg;
+
+document.getElementById("desc").innerText=sessionStorage.getItem("description");
+
+document.getElementById("category").innerText=routeData.category;
+
+document.getElementById("dept").innerText=routeData.assigned_to;
+
+document.getElementById("priority").innerHTML=
+`<span class="priority ${routeData.priority.toLowerCase()}">${routeData.priority}</span>`;
+
+document.getElementById("status").innerText=routeData.status;
+
+document.getElementById("date").innerText=routeData.date;
+
+document.getElementById("days").innerText=predictData.estimated_days;
+
+
+if(routeData.status==="Resolved"){
+
+document.getElementById("feedbackBtn").style.display="block";
+
+sessionStorage.setItem("registration_no",reg);
+
+}
+
+}
+
+function goFeedback(){
+
+window.location.href="feedback.html";
+
+}
+
+</script>
+
+</body>
+</html>
